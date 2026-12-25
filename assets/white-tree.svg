@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 124" fill="#f3daa3">
+  <title>The White Tree</title>
+  <defs>
+    <path id="star" d="M0-7 1.2-1.8 5-4 2 0 6 1 1.4 1.8 0 7-1.4 1.8-6 1-2 0-5-4-1.2-1.8Z"/>
+    <g id="bough">
+      <path d="M60 83C51 70 32 78 21 59Q29 68 42 69C25 60 38 43 14 46Q33 40 36 54C39 68 48 63 60 73ZM59 64Q43 59 43 48C42 35 31 37 22 30Q32 35 40 35 37 29 39 24C40 35 47 35 48 47Q49 53 59 55Z"/>
+      <path d="M60 98C49 106 34 99 24 106Q29 100 40 100 34 95 25 95C41 91 46 104 57 92ZM59 99Q55 111 34 114L46 109Q42 108 36 109Q42 106 48 107L55 99Z"/>
+      <g fill="none" stroke="#f3daa3" stroke-width="2.2" stroke-linecap="round">
+        <path d="M58 88C45 77 21 90 13 68M37 80Q22 70 10 76M36 54Q40 51 38 44M28 46Q23 44 21 39M31 57Q18 61 11 52M46 49Q54 44 51 35M58 42Q47 33 51 25M44 65Q47 61 42 56M38 68Q27 63 20 67M47 82Q33 84 30 89M26 81Q18 80 12 86"/>
+      </g>
+      <path d="M13 45Q8 46 6 41Q11 41 13 45M21 39Q15 37 17 32Q21 33 21 39M39 25Q34 20 38 17Q41 20 39 25M21 30Q15 30 14 25Q20 25 21 30M12 53Q5 53 5 47L12 53M10 76Q4 80 2 75Q7 73 10 76M51 26Q45 23 49 17Q53 22 51 26M14 69Q8 67 10 62Q14 63 14 69M12 86Q12 90 6 91Q6 87 12 86"/>
+    </g>
+  </defs>
+  <use href="#star" transform="translate(60 8) scale(1.1)"/>
+  <use href="#star" transform="translate(41 10) scale(.68)"/><use href="#star" transform="translate(79 10) scale(.68)"/>
+  <use href="#star" transform="translate(24 17) scale(.67)"/><use href="#star" transform="translate(96 17) scale(.67)"/>
+  <use href="#star" transform="translate(10 30) scale(.6)"/><use href="#star" transform="translate(110 30) scale(.6)"/>
+  <use href="#bough"/><use href="#bough" transform="translate(120) scale(-1 1)"/>
+  <path d="M60 16C59 36 54 46 56 66S58 95 48 104Q55 102 58 100L54 116 60 105 66 116 62 100Q65 102 72 104C62 95 62 86 64 66S61 36 60 16M60 110 62 117 60 123 58 117Z"/>
+</svg>

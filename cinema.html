@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/white-tree.svg">
+<title>Minas Tirith · 放映厅</title>
+<meta property="og:title" content="Minas Tirith · 白城初光">
+<meta property="og:image" content="https://miggua1024.github.io/Minas-Tirith/media/minas-tirith.webp">
+<meta name="description" content="在放映厅观看《白城初光》，沿十五个镜头从佩兰诺平原登上白塔。">
+<style>
+:root {
+  color-scheme:dark;
+  --paper:#f5eddd;--silver:#a8bac1;--gold:#e0bf8a;--line:#27373d;
+  --display:"STSong","Songti SC","Noto Serif CJK SC","SimSun",serif;
+  --human:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  --ui:"Microsoft YaHei UI","PingFang SC",sans-serif;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0;background:#081116;color:var(--paper);font:15px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
+a {text-decoration:none;color:inherit}
+button,select,input {font:inherit;margin:0;cursor:pointer;color:inherit}
+button {background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button:disabled {opacity:.4;cursor:default}
+svg {width:1em;height:1em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+mark {background:transparent;color:var(--gold)}
+p,h1,h2 {margin:0;font-weight:400}
+.wrap {width:min(92vw,1650px);margin:auto}
+header,footer,.hd,.credits,.opts,.align,.titlebar,#tray,.readout,.group {display:flex;align-items:center}
+header,footer,.hd,.titlebar,.readout {justify-content:space-between}
+header {height:clamp(69px,6.1vw,94px)}
+.align,.opts {gap:1em}
+.align>.emblem {font-size:39px;color:var(--gold);stroke-width:.92}
+.align>span {font:17px var(--display);letter-spacing:.26em;line-height:1.4}
+.align>span small {display:block;font:10px var(--human);letter-spacing:.255em;color:var(--gold);margin-top:4px}
+.opts {font-size:13px;color:#dbe2e1;gap:clamp(15px,2.5vw,42px);letter-spacing:.12em}
+.opts a,.credits a,.textbtn {transition:color .18s}
+a:hover,.opts a:hover,.credits a:hover,.textbtn:hover {color:var(--gold)}
+.opts a svg {font-size:15px;position:relative;top:-1px}
+#screen {position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;background:#000}
+#screen:focus {outline:none}
+.frame {width:100%;max-width:238.69vh;aspect-ratio:4096/1716;display:flex;position:relative;overflow:hidden;background:#000}
+#screen:not(:fullscreen) .frame {max-width:none}
+#screen:fullscreen {width:100%;height:100%;border:0;position:fixed}
+#screen:fullscreen .frame {max-width:238.69vh}
+#film {display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;outline:none}
+#screen.idle,#screen.idle video {cursor:none}
+#cover {position:absolute;inset:0;background:#111e22 url("assets/poster.jpg") no-repeat 50% 50%/cover;display:flex;align-items:center}
+#cover:before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,16,24,.81),rgba(7,23,31,.55) 22%,rgba(8,24,35,.03) 46%,transparent 73%)}
+.poster {position:relative;text-align:center;margin-left:5.5%;width:32%}
+.poster .art {display:flex;gap:9px;justify-content:center;align-items:center;color:var(--gold);padding-left:.1em;margin-bottom:clamp(12px,2vw,35px)}
+.art:before,.art:after {content:"";width:21%;height:1px;background:linear-gradient(90deg,transparent,rgba(216,186,125,.7))}
+.art:after {transform:scaleX(-1)}
+.art svg {font-size:clamp(18px,1.9vw,30px);stroke-width:1}
+.poster h1 {font:clamp(32px,4.65vw,87px)/1.25 var(--display);letter-spacing:.18em;padding-left:.18em;text-shadow:0 3px 20px #06101861;white-space:nowrap}
+.en {font:clamp(11px,1.2vw,21px) var(--human);letter-spacing:.54em;padding-left:.54em;margin-top:.85em;color:#f1e6cf;white-space:nowrap}
+.actions {margin-top:clamp(20px,3.7vw,59px);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.4vw,22px)}
+#begin {background:#f0dfbd;color:#14232a;display:flex;gap:13px;align-items:center;padding:.9em 1.5em;font-size:clamp(13px,1vw,17px);letter-spacing:.1em;transition:background .2s}
+#begin:hover {background:#fff1d5}
+#begin small {font:14px var(--human);letter-spacing:.07em;color:#47514d}
+#begin svg {font-size:1.2em}
+.textbtn {font-size:13px;letter-spacing:.12em}
+#tray {position:absolute;inset:auto 0 0;z-index:3;gap:13px;padding:39px 2.3% 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));transition:opacity .27s;line-height:1}
+#tray button {width:34px;height:37px;display:grid;place-items:center;flex:none;border-radius:2px}
+#tray button:hover,#tray button[aria-pressed=true] {color:var(--gold)}
+#tray #rate {font:14px var(--ui);width:46px;font-variant-numeric:tabular-nums}
+#tray #detail svg{font-size:20px}
+#notice{pointer-events:none}
+@media(max-width:760px){#tray #detail{display:none}#tray #rate{font-size:12px;width:36px}}
+@media(max-width:379px){#tray #rate{display:none}}
+#tray button svg {font-size:22px}
+.group {gap:4px}
+.idle #tray:not(:focus-within) {opacity:0;pointer-events:none}
+#tray .counter {font:15px var(--human);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.04em}
+.counter span {color:#c1c9c9}
+.track {flex:auto;height:26px;display:grid;align-items:center;position:relative;min-width:50px;--pct:0%}
+.track:before,#line {content:"";position:absolute;left:0;right:0;height:3px;background:#dbdfe077;pointer-events:none}
+#line {width:var(--pct);background:var(--gold)}
+#marks {position:absolute;inset:0 7px;pointer-events:none}
+#marks i {position:absolute;top:calc(50% - 4px);width:1px;height:8px;background:#f8f3db99}
+#scrub {-webkit-appearance:none;appearance:none;width:100%;height:29px;border:none;opacity:1;display:block;z-index:1;background:none}
+#scrub::-webkit-slider-runnable-track {height:3px;background:none}
+#scrub::-webkit-slider-thumb {-webkit-appearance:none;appearance:none;position:relative;width:12px;height:12px;top:-4.5px;border-radius:100%;background:var(--gold)}
+#scrub::-moz-range-track {height:3px;background:none}
+#scrub::-moz-range-thumb {width:12px;height:12px;border:none;border-radius:100%;background:var(--gold)}
+#cue {position:absolute;top:-29px;background:#000b;color:#fff5e3;padding:.56em .85em;transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.055em}
+#format {background:#0000;border:none;appearance:none;line-height:32px;min-height:38px;font-size:13px;letter-spacing:.05em;text-align:center;padding:0 4px}
+#format:not(:disabled) {appearance:auto;padding-inline:1px}
+#format:not(:disabled):hover {color:var(--gold)}
+option {background:#14232e}
+#format:disabled {opacity:.94;cursor:default}
+#notice {position:absolute;left:50%;top:12%;transform:translateX(-50%);padding:9px 22px;color:white;background:#09151ce8;font-size:14px;text-align:center;z-index:4}
+#pauseInfo {position:absolute;top:20px;left:22px;padding:5px 9px;font:14px/1.5 var(--ui);background:#020a0f80;color:#fff9eb;letter-spacing:.09em;font-variant-numeric:tabular-nums;pointer-events:none}
+.readout {gap:14px;padding:14px 0;border-bottom:1px solid var(--line);min-height:66px;flex-wrap:wrap}
+#caption {font:17px/1.6 var(--display);letter-spacing:.11em}
+#caption .num {font:15px var(--human);letter-spacing:.14em;color:var(--gold);margin-right:14px}
+#caption em {font:14px var(--human);letter-spacing:.06em;padding:0 16px;color:var(--silver)}
+#intro {font:16px/1.7 var(--display);letter-spacing:.11em}
+#introinfo,#keyboard {color:var(--silver);font:13px/1.7 var(--ui);letter-spacing:.04em}
+#keyboard {display:flex;align-items:center;gap:10px}
+#kbd {display:flex;gap:10px;align-items:center}
+#kbd button {display:grid;place-items:center;height:34px;width:34px;color:var(--silver);font-size:20px}
+#kbd button:hover {color:var(--gold)}
+#frameCount {font-size:14px;color:#f3e5cc;font-variant-numeric:tabular-nums;min-width:126px;text-align:center}
+#home {color:var(--gold);margin-left:8px}
+#locate {white-space:nowrap;letter-spacing:.08em;border-left:1px solid var(--line);padding-left:.95em}
+#locate span{margin-left:5px;color:var(--gold);font-size:.95em}
+@media(max-width:420px) {#locate {padding:0 .4em}#locate span{display:none}}
+.hd {gap:15px;margin:42px 0 19px;align-items:baseline}
+h2 {font:clamp(21px,1.9vw,32px) var(--display);letter-spacing:.17em}
+.hd small {font:13px/1.6 var(--ui);color:var(--silver);letter-spacing:.03em}
+#scenes {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:23px clamp(12px,1.4vw,24px)}
+.shot {letter-spacing:.05em;text-align:left;display:block;position:relative}
+.thumbnail {position:relative;display:block;background:#10242d url("assets/shots.jpg") no-repeat;background-size:301.25% 505.94059405940595%;aspect-ratio:480/202;overflow:hidden}
+.thumbnail:after {position:absolute;inset:0;border:1px solid #ffffff0f;content:"";transition:box-shadow .2s}
+.shot:is([aria-current="true"],:hover) .thumbnail:after {box-shadow:inset 0 0 0 1.5px var(--gold);border-color:var(--gold)}
+.shot:is([aria-current="true"],:hover) .label {color:var(--gold)}
+.shot[aria-current="true"] .thumbnail:before {content:"";position:absolute;right:8px;bottom:8px;background:var(--gold);border:1px solid #17160d42;height:7px;width:7px;transform:rotate(45deg)}
+.titlebar {margin-top:9px;gap:6px}
+.titlebar .label {font:clamp(15px,1.08vw,19px) var(--display);letter-spacing:.12em;transition:color .2s}
+.label i {font:12px var(--human);letter-spacing:.07em;margin-right:10px;color:var(--gold)}
+.titlebar time {font:13px var(--human);color:var(--silver);font-variant-numeric:tabular-nums}
+footer {border-top:1px solid var(--line);padding:23px 0 35px;margin-top:44px;color:var(--silver);font:13px/1.9 var(--ui);gap:12px;flex-wrap:wrap}
+.credits {gap:22px;flex-wrap:wrap}
+.keys {letter-spacing:.05em}
+@media(min-width:1700px) {#intro {font-size:18px}.opts,.credits,#introinfo,.hd small{font-size:15px}}
+@media(max-width:1050px) {
+  #scenes {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #tray {gap:7px;padding:34px 2% 7px}
+  .group {gap:0}
+  .readout {min-height:58px;padding:10px 0}
+  #introinfo {font-size:12px}
+  #intro {font-size:15px}
+}
+@media(max-width:760px) {
+  .wrap {width:92vw}
+  header {height:65px}
+  .align {gap:10px}
+  .align>.emblem {font-size:33px}
+  .align>span {font-size:15px}
+  .align>span small {font-size:9px;margin-top:2px}
+  .opts {font-size:12px;gap:12px;letter-spacing:0}
+  .opts a svg,.keys,#introinfo,#caption em {display:none}
+  #screen {width:100vw;margin-inline:-4vw}
+  .hd {margin-top:27px}
+  .hd small {font-size:12px;letter-spacing:0}
+  .poster {margin-left:3%;width:37%}
+  .poster .art {display:none}
+  .poster h1 {font-size:5.2vw}
+  .en {font-size:10px}
+  .actions {margin-top:15px;gap:8px}
+  #begin {padding:.6em .9em;font-size:12px}
+  #begin small {font-size:12px}
+  #tray {flex-wrap:wrap;padding:18px 8px 3px;gap:4px}
+  #tray button {height:33px;width:32px}
+  #tray button svg {font-size:18px}
+  #tray .counter {font-size:12px}
+  #format {font-size:11px;min-height:28px}
+  #pauseInfo {font-size:11px;top:6px;left:8px;letter-spacing:.02em}
+  #cue {font-size:11px}
+  .titlebar .label {letter-spacing:.06em}
+  .titlebar time {font-size:12px}
+  .label i {margin-right:6px}
+  #home {margin-left:1px}
+  #caption {font-size:15px}
+  #frameCount {min-width:104px;font-size:12px}
+  #kbd {gap:4px}
+  #keyboard {gap:4px;margin-left:auto}
+}
+@media(max-width:570px) {
+  .opts a:last-child {display:none}
+  .wrap #screen:has(#cover:not([hidden])) .frame {aspect-ratio:1.38}
+  #cover {background-position:57% 50%}
+  #cover:before {background:linear-gradient(to right,rgba(3,16,24,.74) 0%,rgba(7,23,31,.27) 39%,transparent 70%)}
+  #begin small {display:none}
+  .poster {width:42%;margin:6% 0 0 3%}
+  .poster h1 {font-size:6vw;letter-spacing:.14em}
+  .poster .art {display:flex;margin-bottom:8px}
+  .poster .en {letter-spacing:.28em;margin-top:.5em}
+  #scenes {grid-template-columns:1fr 1fr;gap:16px 12px}
+  #intro {font-size:14px;letter-spacing:.06em}
+  #tray .group button:first-child,#tray .group button:last-child {display:none}
+  #tray .counter span {display:none}
+  #tray .counter {width:34px}
+  .track {height:24px}
+  #scrub {height:24px}
+  .hd small {max-width:170px;text-align:right}
+  .hd {align-items:center}
+  #caption .num {margin-right:7px}
+  #keyboard {font-size:12px}
+  #kbd button {width:27px}
+  .readout {gap:0 9px}
+  .credits {gap:8px 15px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce) {*{transition:none!important}}
+@font-face{font-family:Cinzel;src:url(assets/cinzel.ttf);font-display:swap}
+body{background:radial-gradient(ellipse at top,#15222b,#080f14 68%)}
+header{border-bottom:1px solid #d4b87a66}
+.home{display:flex;gap:13px;align-items:center;font:clamp(17px,1.55vw,26px) Cinzel,Georgia,serif;letter-spacing:.072em;color:#ffe6ac;white-space:nowrap}
+.home img{width:clamp(40px,3.4vw,58px)}
+.opts{font:clamp(15px,1.14vw,20px) var(--display);color:#fff2d6;letter-spacing:.14em}
+#begin{background:linear-gradient(120deg,#eec689,#ffebbb 40%,#cfa563);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);color:#211b12}
+#begin:hover{filter:brightness(1.1)}
+.poster h1,.hd h2{color:#ffdfaa}
+.opts a{padding:10px 0}
+@media(max-width:760px){.opts{font-size:14px;letter-spacing:.04em}.home{font-size:15px;gap:8px}.home img{width:32px}}
+@media(max-width:380px){.home span{display:none}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="star" viewBox="0 0 28 28"><path d="M14 1 16 10 22 6 18 12 27 14 18 16 22 22 16 18 14 27 12 18 6 22 10 16 1 14 10 12 6 6 12 10Z"/><path d="M14 8V20M8 14H20"/></symbol>
+    <symbol id="tree" viewBox="0 0 48 48"><path d="M24 40V15M23 26C18 24 12 23 12 12M23 31Q10 29 7 20M24 36Q14 33 8 35M24 33Q37 32 41 20M25 28Q36 25 36 13M25 35Q34 34 39 36M13 21Q8 21 4 15M13 20Q18 17 17 11M35 20Q41 17 41 13M34 21Q28 20 30 11M24 19Q20 16 21 13M24 23Q28 20 27 16M18 30Q13 27 16 23M33 30Q35 27 35 22M25 37Q32 42 38 41M23 37Q16 41 10 40M24 39Q21 43 18 44M24 39Q27 43 30 44"/>
+    <path d="M24 1 25 5 29 6 25 7 24 11 23 7 19 6 23 5Z" fill="currentColor" stroke-width=".3"/>
+    <g fill="currentColor" stroke="none"><circle cx="6" cy="11" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="17" cy="4" r="1"/><circle cx="31" cy="4" r="1"/><circle cx="36" cy="7" r="1.2"/><circle cx="42" cy="11" r="1.2"/></g></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M7 4.8 19 12 7 19.2Z" fill="currentColor"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5V19M16 5V19"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="M6 5V19M18 5 8 12 18 19Z"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M18 5V19M6 5 16 12 6 19Z"/></symbol>
+    <symbol id="unmute" viewBox="0 0 24 24"><path d="M3 9V15H7L12 19V5L7 9ZM16 9Q19 12 16 15M19 6Q24 12 19 18"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9V15H7L12 19V5L7 9ZM16 10 21 15M16 15 21 10"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M4 15V20H9"/></symbol>
+    <symbol id="small" viewBox="0 0 24 24"><path d="M9 4V9H4M15 4V9H20M20 15H15V20M4 15H9V20"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6H18V18"/></symbol>
+    <symbol id="less" viewBox="0 0 24 24"><path d="M16 6 10 12 16 18M6 6V18"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M8 6 14 12 8 18M18 6V18"/></symbol>
+  </defs>
+</svg>
+<div class="wrap">
+<header>
+  <a class="home" href="index.html" aria-label="Minas Tirith 返回首页"><img src="assets/white-tree.svg" alt=""><span>Minas Tirith</span></a>
+  <nav class="opts" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="map.html">白城地图</a>
+    <a href="media/book.pdf" target="_blank" rel="noopener">随片画册 <svg><use href="#open"/></svg></a>
+  </nav>
+</header>
+<main>
+  <div id="screen" tabindex="-1" role="region" aria-label="影片放映">
+    <div class="frame">
+      <video id="film" playsinline preload="auto" aria-label="白城初光"></video>
+      <div id="cover">
+        <div class="poster">
+          <div class="art" aria-hidden="true"><svg><use href="#star"/></svg></div>
+          <h1>白城初光</h1>
+          <div class="en" lang="en">FIRST LIGHT</div>
+          <div class="actions">
+            <button id="begin"><svg><use href="#go"/></svg>播放正片 <small>01:28</small></button>
+          </div>
+        </div>
+      </div>
+      <div id="pauseInfo" hidden></div>
+      <div id="tray" hidden>
+        <div class="group">
+          <button id="back" title="上一镜" aria-label="上一镜"><svg><use href="#prev"/></svg></button>
+          <button id="toggle" title="播放" aria-label="播放"><svg><use href="#go"/></svg></button>
+          <button id="forward" title="下一镜" aria-label="下一镜"><svg><use href="#next"/></svg></button>
+        </div>
+        <div class="counter"><b id="stamp">00:00</b><span> / <span id="duration">01:28</span></span></div>
+        <div class="track">
+          <div id="line"></div><div id="marks"></div>
+          <input aria-label="影片进度" id="scrub" type="range" min="0" step="1" max="2111" value="0">
+          <span id="cue" hidden></span>
+        </div>
+        <button id="rate" title="切换慢放速度（R）" aria-label="切换慢放速度">1×</button>
+        <button id="detail" title="放大画面（Z）" aria-pressed="false" aria-label="放大画面"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="m15.25 15.25 6 6 M7 10h6 M10 7v6"/></svg></button>
+        <button id="mute" title="静音" aria-label="静音"><svg><use href="#unmute"/></svg></button>
+        <select id="format" aria-label="切换放映清晰度" title="清晰度">
+          <option value="1080p">1080p</option>
+        </select>
+        <button id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+    </div>
+  </div>
+  <div class="readout">
+    <div id="intro">跟着骑手过桥，穿过早市，在白树下听泉。</div>
+    <div id="introinfo">1080p　·　88 秒　·　24 帧／秒　·　立体声</div>
+    <div id="caption" hidden></div>
+    <div id="keyboard" hidden>
+      <div id="kbd">
+        <button id="lessOne" aria-label="上一帧" title="上一帧（,）"><svg><use href="#less"/></svg></button>
+        <span id="frameCount"></span>
+        <button id="moreOne" aria-label="下一帧" title="下一帧（.）"><svg><use href="#more"/></svg></button>
+      </div>
+      <a id="locate" href="map.html" target="_blank" rel="noopener" title="在地图上查看此帧的机位">地图<span aria-hidden="true">↗</span></a>
+      <button id="home" class="textbtn">回封面</button>
+    </div>
+  </div>
+  <div class="hd">
+    <h2>十五个镜头</h2>
+    <small>点选镜头，从这里播放正片</small>
+  </div>
+  <section id="scenes" aria-label="按镜头跳转到正片"></section>
+</main>
+<footer>
+  <div class="credits">
+    <a href="media/film.mp4" target="_blank" rel="noopener">1080p 正片 ↗</a>
+    <a href="media/book.pdf" target="_blank" rel="noopener">随片画册 ↗</a>
+    <a href="map.html">白城地图</a>
+    <a href="index.html">返回首页</a>
+  </div>
+  <div class="keys">空格 播放或暂停　·　逗号与句号 逐帧查看　·　Z 放大　·　R 慢放　·　F 全屏　·　M 静音</div>
+</footer>
+</div>
+<noscript>请从页尾链接直接打开 1080p 影片。</noscript>
+<script>
+"use strict";
+const $ = id=>document.getElementById(id);
+const shots=[
+  [1,"佩兰诺平原",29.3],[169,"七道城墙",32.89],[349,"长桥",37],[469,"大门",26.94],[589,"早市",43.1],
+  [661,"陶器铺",42.168],[733,"石鹰",26.5],[829,"半山回廊",42],[961,"石脊",25.8],[1081,"守卫",20.31],
+  [1201,"白塔",23.5],[1393,"泉水",58.5],[1501,"白树",23.37],[1633,"高庭",25.61],[1789,"万家灯火",30.28]
+];
+const master=shots.map(([f],j)=>({offset:f-1,frame:f,shot:j}));
+const titleOf=item=>shots[item.shot][1];
+const video=$("film"),screenbox=$("screen"),form=$("format"),scrub=$("scrub");
+const media={"1080p":"media/film.mp4"};
+let timeline=master,total=2112,part=-1,now=0,movie="",queued=null,shouldPlay=false;
+let sequence=0,noticeTimer=0,idleTimer=0,frameTask=0,moving=false,dragPlay=false;
+let preferred="1080p";
+const pad=(n,len=2)=>String(n).padStart(len,"0");
+const tc=n=>pad(Math.floor(n/1440))+":"+pad(Math.floor(n/24)%60);
+const bounded=n=>Math.max(0,Math.min(total-1,Math.floor(n)));
+const which=n=>Math.max(0,timeline.filter(point=>point.offset<=n).length-1);
+const cards=shots.map(([f,title],i)=>{
+  let button=document.createElement("button");
+  button.className="shot";
+  button.title="从第 "+f+" 帧播放 · "+title;
+  button.innerHTML='<span aria-hidden="true" class="thumbnail" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*25+'%"></span>'+
+    '<span class="titlebar"><span class="label"><i>'+pad(i+1)+'</i>'+title+'</span><time>'+tc(f-1)+(f%24===13?".5":"")+'</time></span>';
+  button.addEventListener("click",()=>{
+    start(preferred,f-1,true);
+    if(screenbox.getBoundingClientRect().top<0)screenbox.scrollIntoView({block:"center"});
+    screenbox.focus({preventScroll:true});
+  });
+  $("scenes").appendChild(button);return button;
+});
+function message(s,ttl=4200) {
+  clearTimeout(noticeTimer);
+  $("notice").textContent=s;$("notice").hidden=!s;
+  if(ttl&&s)noticeTimer=setTimeout(()=>{$("notice").hidden=true;},ttl);
+}
+function icon(id,sym,name){
+  const b=$(id);
+  b.querySelector("use").setAttribute("href","#"+sym);
+  b.setAttribute("aria-label",name);b.title=name;
+}
+function wake() {
+  screenbox.classList.remove("idle");
+  clearTimeout(idleTimer);
+  if(!video.paused&&!video.ended&&!moving)idleTimer=setTimeout(()=>{
+    if(!video.paused&&!moving&&form!==document.activeElement)screenbox.classList.add("idle");
+  },2300);
+}
+function showFrame(n){
+  n=bounded(n);now=n;
+  if(!moving)scrub.value=n;
+  const t=which(n),item=timeline[t],j=item.shot;
+  const f=item.frame+(n-item.offset);
+  if(part!==t){
+    part=t;
+    cards.forEach((node,i)=>i===j?node.setAttribute("aria-current","true"):node.removeAttribute("aria-current"));
+    const label=pad(j+1);
+    $("caption").innerHTML='<span class="num">'+label+'</span>'+titleOf(item)+'<em>'+shots[j][2]+' mm</em>';
+    $("back").disabled=t===0;
+    $("forward").disabled=t===timeline.length-1;
+  }
+  $("locate").href="map.html#"+"F"+f;
+  $("locate").setAttribute("aria-label","在白城地图定位第 "+f+" 帧");
+  $("frameCount").textContent="Blender　"+pad(f,4);
+  $("frameCount").title="对应 Blender 时间线的第 "+f+" 帧";
+  $("pauseInfo").textContent=titleOf(item)+"　·　"+pad(f,4);
+  $("pauseInfo").hidden=!video.paused||!document.fullscreenElement;
+  $("stamp").textContent=tc(video.ended?total:n);
+  scrub.setAttribute("aria-valuetext",tc(n)+" "+titleOf(item)+" 第 "+f+" 帧");
+  $("line").parentNode.style.setProperty("--pct",(100*n/(total-1))+"%");
+}
+function updated() {
+  icon("toggle",video.paused?"go":"stop",video.paused?"播放":"暂停");
+  if(movie)showFrame(now);
+  wake();
+}
+function sample() {
+  if(frameTask&&video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(frameTask);
+  if(!movie||!video.requestVideoFrameCallback)return;
+  const tag=sequence;
+  const next=(stamp,data)=>{
+    if(tag!==sequence||!movie)return;
+    if(!moving&&!video.seeking&&queued===null)showFrame(Math.round(data.mediaTime*24));
+    frameTask=video.requestVideoFrameCallback(next);
+  };
+  frameTask=video.requestVideoFrameCallback(next);
+}
+function seek(n) {
+  n=bounded(n);showFrame(n);
+  if(video.readyState>0) {
+    queued=null;
+    video.currentTime=(n+.02)/24;
+  } else queued=n;
+  wake();
+}
+function play() {
+  if(!movie){start(preferred,0,true);return;}
+  shouldPlay=true;
+  let tag=sequence;
+  video.play().catch(e=>{
+    if(tag!==sequence||e.name==="AbortError")return;
+    if(e.name==="NotAllowedError")message("请按播放键继续。");
+    else if(e.name==="NotSupportedError")unavailable();
+  });
+}
+function pause(){
+  shouldPlay=false;video.pause();wake();
+}
+function toggle(){
+  if(!movie){start(preferred,0,true);return;}
+  if(video.ended)seek(0);
+  if(video.paused)play();else pause();
+}
+let magnified=false,fx=.5,fy=.5,gear=0;
+const speeds=[1,.5,.25];
+function changeRate(index){
+  gear=index%speeds.length;
+  const r=speeds[gear];
+  video.defaultPlaybackRate=r;
+  video.playbackRate=r;
+  $("rate").textContent=r+"×";
+  $("rate").setAttribute("aria-label","当前 "+r+" 倍速，切换至 "+speeds[(gear+1)%speeds.length]+" 倍速");
+  wake();
+}
+function fitDetail(){
+  const bounds=video.parentElement.getBoundingClientRect();
+  const natural=video.videoWidth/(Math.max(1,bounds.width)*devicePixelRatio);
+  const ratio=natural>1.15?natural:2;
+  video.style.transformOrigin=(100*fx)+"% "+(100*fy)+"%";
+  video.style.transform=magnified?"scale("+ratio+")":"none";
+  $("detail").setAttribute("aria-pressed",String(magnified));
+  const hint=magnified?"显示全景（Z）":"放大画面，移动鼠标查看细节（Z）";
+  $("detail").title=hint;
+  $("detail").setAttribute("aria-label",hint);
+  return natural>1.15?"原始像素 1∶1":"画面放大 2 倍";
+}
+function detail(){
+  if(!movie||!video.videoWidth)return;
+  magnified=!magnified;
+  const title=fitDetail();
+  message(magnified?title+"　·　移动鼠标查看":"",1600);
+  wake();
+}
+function normalView(){
+  magnified=false;fx=.5;fy=.5;
+  changeRate(0);fitDetail();
+}
+window.addEventListener("resize",fitDetail);
+video.addEventListener("pointermove",e=>{
+  if(e.pointerType!=="mouse"||!movie||moving)return;
+  const b=video.parentElement.getBoundingClientRect();
+  fx=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));
+  fy=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height));
+  if(magnified)video.style.transformOrigin=(100*fx)+"% "+(100*fy)+"%";
+});
+$("detail").onclick=detail;
+$("rate").onclick=()=>changeRate(gear+1);
+function start(kind,n,run) {
+  if(kind===movie&&!video.error){
+    seek(n);if(run)play();else pause();return;
+  }
+  sequence++;
+  normalView();
+  video.pause();movie=kind;
+  video.setAttribute("aria-label","白城初光");
+  queued=bounded(n);part=-1;shouldPlay=run;
+  form.value=kind;form.disabled=true;
+  scrub.max=total-1;
+  $("duration").textContent="01:28";
+  $("marks").innerHTML=timeline.slice(1).map(p=>'<i style="left:'+(100*p.offset/(total-1))+'%"></i>').join("");
+  ["cover","intro","introinfo"].forEach(x=>$(x).hidden=true);
+  ["tray","caption","keyboard"].forEach(x=>$(x).hidden=false);
+  message("");showFrame(queued);updated();
+  video.src=media[kind];
+  video.load();sample();
+  if(run)play();
+}
+function home() {
+  sequence++;movie="";queued=null;shouldPlay=false;part=-1;now=0;
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  video.pause();normalView();video.removeAttribute("src");video.load();sample();
+  ["cover","intro","introinfo"].forEach(x=>$(x).hidden=false);
+  ["tray","caption","keyboard","pauseInfo","cue"].forEach(x=>$(x).hidden=true);
+  cards.forEach(c=>c.removeAttribute("aria-current"));
+  message("");wake();$("begin").focus({preventScroll:true});
+}
+function unavailable() {
+  if(!movie)return;
+  home();
+  message("请点击页尾的 1080p 正片链接直接播放。",0);
+}
+function step(d) {
+  if(!movie)return;
+  pause();seek(now+d);
+}
+function skip(d) {
+  if(!movie)return;
+  const dest=timeline[part+d];
+  if(dest)seek(dest.offset);
+}
+async function full(){
+  if(!movie)return;
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(screenbox.requestFullscreen)await screenbox.requestFullscreen();
+    else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+    else message("此浏览器不支持全屏。");
+  }catch(e){message("请使用浏览器的全屏功能。");}
+  wake();
+}
+video.addEventListener("loadedmetadata",()=>{
+  if(!movie||!(video.currentSrc===new URL(media[movie],document.baseURI).href))return;
+  if(video.videoWidth===0||video.videoHeight===0){unavailable();return;}
+  fitDetail();changeRate(gear);
+  if(queued===0&&video.currentTime===0){queued=null;showFrame(0);}
+  else if(queued!==null)seek(queued);
+});
+video.addEventListener("error",()=>{
+  if(movie&&video.error&&(video.currentSrc===new URL(media[movie],document.baseURI).href))unavailable();
+});
+video.addEventListener("play",updated);
+video.addEventListener("pause",updated);
+video.addEventListener("playing",()=>{if(queued===null)updated();});
+video.addEventListener("ended",()=>{shouldPlay=false;showFrame(total-1);updated();});
+video.addEventListener("timeupdate",()=>{
+  if(!video.requestVideoFrameCallback&&movie&&!moving&&!video.seeking&&queued===null)showFrame(video.currentTime*24+.001);
+});
+video.addEventListener("seeked",()=>{
+  if(movie&&queued===null&&!moving)showFrame(Math.floor(video.currentTime*24+.001));
+});
+video.addEventListener("click",toggle);
+video.addEventListener("dblclick",full);
+video.addEventListener("volumechange",()=>icon("mute",video.muted?"silent":"unmute",video.muted?"打开声音":"静音"));
+document.addEventListener("fullscreenchange",()=>{fitDetail();icon("fullscreen",document.fullscreenElement?"small":"full",document.fullscreenElement?"退出全屏":"全屏");updated();});
+$("begin").onclick=()=>{start(preferred,0,true);$("begin").blur();};
+$("back").onclick=()=>skip(-1);
+$("forward").onclick=()=>skip(1);
+$("toggle").onclick=toggle;
+$("mute").onclick=()=>{video.muted=!video.muted;};
+$("fullscreen").onclick=full;
+$("locate").onclick=pause;
+$("home").onclick=home;
+$("lessOne").onclick=()=>step(-1);
+$("moreOne").onclick=()=>step(1);
+scrub.onpointerdown=()=>{moving=true;dragPlay=!video.paused;pause();};
+function release() {
+  if(!moving)return;
+  moving=false;seek(Number(scrub.value));scrub.blur();
+  if(dragPlay)play();
+  dragPlay=false;
+}
+window.addEventListener("pointerup",release);
+window.addEventListener("pointercancel",release);
+scrub.oninput=()=>seek(Number(scrub.value));
+scrub.onpointermove=e=>{
+  const box=scrub.getBoundingClientRect();
+  const ratio=Math.max(0,Math.min(1,(e.clientX-box.left)/box.width));
+  const n=Math.round(ratio*(total-1)),s=timeline[which(n)];
+  $("cue").textContent=tc(n)+"　"+titleOf(s);
+  $("cue").style.left=100*ratio+"%";$("cue").hidden=false;
+};
+scrub.onpointerleave=()=>$("cue").hidden=true;
+screenbox.onpointermove=wake;
+screenbox.addEventListener("focusin",wake);
+$("tray").addEventListener("click",e=>{if(e.detail>0&&e.target.closest("button"))e.target.closest("button").blur();wake();});
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches("select,input"))return;
+  if(e.code==="Space"&&e.target.matches("button,a"))return;
+  const key=e.code;
+  if(!movie&&key!=="Space")return;
+  if(e.repeat&&["Space","KeyF","KeyM","KeyR","KeyZ"].includes(key))return;
+  const commands={Space:toggle,KeyM:()=>{video.muted=!video.muted;},KeyF:full,KeyZ:detail,KeyR:()=>changeRate(gear+1),ArrowLeft:()=>seek(now-120),ArrowRight:()=>seek(now+120),Comma:()=>step(-1),Period:()=>step(1),Home:()=>seek(0),End:()=>{pause();seek(total-1);}};
+  if(commands[key]){e.preventDefault();commands[key]();}
+});
+function fromAtlas(hash=location.hash){
+  const m=/^#F([0-9]{1,4})$/i.exec(hash);
+  if(!m)return false;
+  const f=Number(m[1]);
+  if(f<1||f>2112)return false;
+  start(preferred,f-1,false);
+  screenbox.focus({preventScroll:true});
+  return true;
+}
+window.addEventListener("hashchange",()=>fromAtlas());
+fromAtlas();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Minas Tirith · 白城初光</title>
+  <meta name="description" content="跟着骑手穿过米那斯提力斯的七重城墙。观看三维短片《白城初光》，在地图上跟随十五个镜头，翻阅随片画册。">
+  <meta name="theme-color" content="#091319">
+  <meta property="og:title" content="Minas Tirith · 白城初光">
+  <meta property="og:description" content="从佩兰诺平原到白树庭院，沿十五个镜头探访白城。">
+  <meta property="og:image" content="https://miggua1024.github.io/Minas-Tirith/media/minas-tirith.webp">
+  <meta property="og:image:alt" content="Minas Tirith · 白城初光">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://miggua1024.github.io/Minas-Tirith/">
+  <link rel="icon" href="assets/white-tree.svg">
+  <link rel="preload" href="assets/title.svg" as="image">
+  <link rel="preload" href="assets/sunset.jpg" as="image">
+  <link rel="stylesheet" href="assets/home.css?v=2">
+  <script src="assets/home.js?v=2" defer></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+  <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0l2 11 7-4-4 7 11 2-11 2 4 7-7-4-2 11-2-11-7 4 4-7L0 16l11-2-4-7 7 4Z"/></symbol>
+  <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M5 2 18 10 5 18Z"/></symbol>
+  <symbol id="dawn" viewBox="0 0 28 28"><path d="M2 20h24M7 24h14M7 20a7 7 0 1 1 14 0M14 3v6M5 8l3 3M23 8l-3 3M2 14l2 1M26 14l-2 1"/></symbol>
+  <symbol id="sunset" viewBox="0 0 28 28"><circle cx="14" cy="14" r="6"/><path d="M14 1v4M14 23v4M1 14h4M23 14h4M5 5l3 3m12 12 3 3M5 23l3-3M20 8l3-3"/></symbol>
+  <symbol id="night" viewBox="0 0 28 28"><path d="M13 3a11 11 0 1 0 12 14A10 10 0 0 1 13 3Z"/><path d="m21 2 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 16 0c0 5-8 12-8 12S4 15 4 10Z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+<main>
+  <section class="hero" id="top" aria-label="Minas Tirith">
+    <div class="panorama">
+      <img class="landscape selected" data-name="sunset" src="assets/sunset.jpg" alt="斜阳照亮米那斯提力斯的七重城墙" fetchpriority="high">
+      <img class="landscape" data-name="dawn" src="assets/dawn.jpg" alt="晨雾中的佩兰诺平原" aria-hidden="true" fetchpriority="low">
+      <img class="landscape" data-name="night" src="assets/night.jpg" alt="夜幕中白城的万家灯火" aria-hidden="true" fetchpriority="low">
+    </div>
+    <header>
+      <a class="brand" href="./"><img alt="" src="assets/white-tree.svg">Minas Tirith</a>
+      <nav aria-label="主导航">
+        <a aria-current="page" href="./">首页</a>
+        <a href="cinema.html">放映厅</a>
+        <a href="map.html">白城地图</a>
+        <a href="media/book.pdf" target="_blank" rel="noopener">随片画册<svg><use href="#out"/></svg></a>
+      </nav>
+      <button id="view" aria-label="纯景模式" title="隐藏标题，欣赏全景"><svg><use href="#expand"/></svg><span>纯景模式</span></button>
+    </header>
+    <div class="mast">
+      <div class="filigree" aria-hidden="true"><i></i><svg><use href="#star"/></svg><i></i></div>
+      <h1><img src="assets/title.svg" alt="Minas Tirith" width="760" height="438"></h1>
+      <p class="subtitle">白城初光<i></i><span lang="en">First Light</span></p>
+      <a id="watch" class="ticket" href="cinema.html"><svg><use href="#play"/></svg>播放正片<time datetime="PT1M28S">01:28</time></a>
+    </div>
+    <div class="horizon">
+      <a class="down" href="#archive"><svg viewBox="0 0 24 32"><path d="M12 1v25M4 18l8 8 8-8M8 26l4 4 4-4"/></svg>探索白城</a>
+      <div class="hours" role="group" aria-label="切换白城光景">
+        <button aria-pressed="false" data-hour="dawn"><svg><use href="#dawn"/></svg>晨曦</button>
+        <i></i>
+        <button aria-pressed="true" data-hour="sunset"><svg><use href="#sunset"/></svg>夕照</button>
+        <i></i>
+        <button aria-pressed="false" data-hour="night"><svg><use href="#night"/></svg>入夜</button>
+      </div>
+    </div>
+    <button id="leave" aria-label="退出纯景模式" hidden><svg><use href="#close"/></svg>退出纯景</button>
+  </section>
+  <section id="archive" class="journey" aria-labelledby="journey-heading">
+    <div class="chapter">
+      <div class="eyebrow"><svg><use href="#star"/></svg>The Journey</div>
+      <h2 id="journey-heading">白城行迹</h2>
+      <p><span>跟着骑手过桥，沿石脊登高，</span><span>最后停在白树下听泉。</span></p>
+    </div>
+    <div class="sequence">
+      <a class="still" href="cinema.html#F469" aria-label="在放映厅查看大门">
+        <img src="assets/gate.jpg" alt="大门前的骑手" loading="lazy" width="900" height="506">
+        <span class="circle"><svg><use href="#play"/></svg></span>
+        <span class="stamp">C04　 /　00:19.5</span>
+      </a>
+      <div class="list">
+        <div role="group" aria-label="选择镜头">
+          <button aria-pressed="true" data-f="469" data-image="gate"><small>04</small>大门<span>The Great Gate</span><svg><use href="#star"/></svg></button>
+          <button aria-pressed="false" data-f="961" data-image="ridge"><small>09</small>石脊<span>The Great Spur</span><svg><use href="#star"/></svg></button>
+          <button aria-pressed="false" data-f="1501" data-image="tree"><small>13</small>白树<span>The White Tree</span><svg><use href="#star"/></svg></button>
+        </div>
+        <div class="paths">
+          <a href="map.html#F469" id="position"><svg><use href="#pin"/></svg>查看机位</a>
+          <a href="cinema.html">全部 15 个镜头<svg><use href="#next"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="folio" aria-labelledby="folio-heading">
+    <img src="assets/poster.jpg" alt="山影落在白城，城门下亮起了灯火" loading="lazy">
+    <div>
+      <div class="eyebrow"><svg><use href="#star"/></svg>Art Book</div>
+      <h2 id="folio-heading">随片画册</h2>
+      <a href="media/book.pdf" target="_blank" rel="noopener">翻阅画册 <small>PDF · 41 MB</small><svg><use href="#out"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Minas Tirith <i></i> Miggua1024</span>
+  <a href="https://github.com/Miggua1024/Minas-Tirith" rel="noopener" target="_blank">GitHub <svg><use href="#out"/></svg></a>
+  <a href="#top">返回顶部 ↑</a>
+</footer>
+<dialog id="screening" aria-label="白城初光">
+  <div class="topline">
+    <span>白城初光</span>
+    <a id="resume" href="cinema.html">进入放映厅<svg><use href="#next"/></svg></a>
+    <button aria-label="关闭影片"><svg><use href="#close"/></svg></button>
+  </div>
+  <video src="media/film.mp4" poster="assets/poster.jpg" preload="none" controls playsinline aria-label="白城初光，时长 1 分 28 秒"></video>
+  <p id="fallback" hidden>影片暂时无法播放。<a href="media/film.mp4">直接打开 MP4</a></p>
+</dialog>
+</body>
+</html>
